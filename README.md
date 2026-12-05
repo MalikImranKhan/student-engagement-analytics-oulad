@@ -1,2 +1,163 @@
-# student-engagement-analytics-oulad
-Early identification of academic disengagement risk using the Open University Learning Analytics Dataset (OULAD).
+# Student Engagement Analytics: Early Identification of Academic Disengagement Risk Using OULAD
+
+## Project Overview
+
+This project investigates how early Virtual Learning Environment (VLE) engagement patterns can help identify students who may be at risk of academic disengagement.
+
+Using the Open University Learning Analytics Dataset (OULAD), the project explores student interaction patterns, examines relationships between early engagement and academic outcomes, and develops baseline machine learning models to identify potential withdrawal and failure risks.
+
+The aim is to demonstrate how learning analytics can support earlier identification of students who may benefit from additional academic support.
+
+## Business Problem
+
+Universities need ways to identify students who may be disengaging from their studies before their academic difficulties become more serious.
+
+This project explores whether early learning-platform activity, particularly during the first 30 days, can provide useful signals for identifying potential academic risks.
+
+## Dataset
+
+The project uses the **Open University Learning Analytics Dataset (OULAD)**.
+
+The dataset contains information about:
+- Students and their demographic characteristics.
+- Courses and presentations.
+- Student registration records.
+- Assessments and assessment results.
+- Virtual Learning Environment (VLE) activities.
+- Student academic outcomes.
+
+The analysis uses student engagement activity and academic outcome information to investigate early engagement patterns.
+
+**Note:** The original OULAD dataset is not included in this repository. Users must obtain it separately.
+
+## Tools and Technologies
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Google Colab
+- Jupyter Notebook
+
+## Project Workflow
+
+1. Dataset loading and initial inspection.
+2. Data quality checks and preparation.
+3. Integration of relevant OULAD tables.
+4. Exploratory data analysis.
+5. Early student engagement analysis.
+6. Development of a withdrawal-risk classification model.
+7. Development of an academic-failure classification model.
+8. Model evaluation and interpretation.
+9. Business recommendations and limitations.
+
+## Early Engagement Analysis
+
+The project examines student engagement during the first 30 days of a course presentation.
+
+Key engagement measures include:
+- Total VLE clicks.
+- Number of active days.
+- Early engagement patterns across academic outcome groups.
+
+The analysis explores how engagement patterns differ between students who pass, achieve distinction, fail, or withdraw.
+
+## Predictive Modelling
+
+Two separate classification tasks were developed.
+
+### 1. Withdrawal-Risk Model
+
+Identifies students who eventually withdrew compared with students who achieved another final outcome.
+
+The model uses early engagement features:
+- Early VLE clicks.
+- Early active days.
+
+A Logistic Regression model with class weighting was developed as a baseline.
+
+### 2. Academic-Failure Model
+
+Examines the identification of students who eventually failed, compared with students who passed or achieved distinction.
+
+This task excludes students who withdrew and uses the same two early engagement features.
+
+A class-weighted Logistic Regression model was developed as a baseline.
+
+Random Forest models were also explored.
+
+## Key Findings
+
+- Students achieving distinction generally demonstrated higher early VLE engagement than students who failed or withdrew.
+- Students with low early engagement were more likely to withdraw or fail, although low engagement did not guarantee an unsuccessful outcome.
+- Some students with low early engagement later demonstrated stronger engagement.
+- High early engagement did not guarantee academic success.
+- Early engagement indicators may provide useful signals for identifying students who could benefit from additional support.
+
+## Model Evaluation
+
+The models were evaluated using precision, recall, F1-score, accuracy, and confusion matrices.
+
+The withdrawal-risk model achieved a test recall of 0.68 at a 0.50 classification threshold.
+
+The academic-failure model achieved a test recall of 0.83 at a 0.40 classification threshold.
+
+These results illustrate the potential of early engagement indicators for risk identification. However, the models are exploratory baselines and should not be treated as definitive predictors of individual student outcomes.
+
+## Business Recommendations
+
+- Monitor early student engagement patterns during the first 30 days.
+- Consider additional support for students showing persistently low engagement.
+- Use predictive indicators to prioritise human review rather than make automated decisions.
+- Investigate changes in engagement over time, rather than relying on a single measurement.
+- Evaluate models across different student groups and course presentations before practical implementation.
+
+## Limitations
+
+- The analysis uses historical data from OULAD.
+- Only two early engagement features were used in the baseline Logistic Regression models.
+- The analysis focuses on VLE activity and does not capture every factor influencing student success.
+- Model performance requires further validation.
+- The withdrawal and failure models use different student populations and should not be compared directly.
+- VLE activity should not be interpreted as a complete measure of student motivation or academic ability.
+
+## Repository Structure
+
+```text
+student-engagement-analytics-oulad/
+│
+├── README.md
+├── student_engagement_analytics_github_ready.ipynb
+│
+├── images/
+│   └── project_visualisations/
+│
+└── requirements.txt
+```
+
+## How to Run the Project
+
+1. Obtain the OULAD dataset separately.
+2. Download or clone this repository.
+3. Open the notebook in Google Colab or Jupyter Notebook.
+4. Update the dataset folder path to match your environment.
+5. Run the notebook cells in order.
+
+## Dataset Source
+
+The dataset used in this project is the **Open University Learning Analytics Dataset (OULAD)**, obtained from the UCI Machine Learning Repository.
+
+- **Source:** UCI Machine Learning Repository
+- **Dataset:** Open University Learning Analytics Dataset
+- **Authors:** Jan Kuzilek, Martin Hlosta and Zdenek Zdrahal (2017)
+- **Dataset link:** https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset
+
+The dataset is not included in this repository. Users should download it directly from the original source.
+
+## Author
+
+Imran Khan
+
+Data Analytics | Python | SQL | Machine Learning | Learning Analytics
