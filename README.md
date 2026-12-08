@@ -66,9 +66,9 @@ The analysis explores how engagement patterns differ between students who pass, 
 
 ### Early engagement by academic outcome
 
-![Average early VLE clicks by outcome](images/early_clicks_by_outcome.svg)
+![Average early VLE clicks by outcome](images/early_clicks_by_outcome.png)
 
-[View average active days by outcome](images/early_active_days_by_outcome.svg) · [View VLE clicks over time](images/vle_clicks_over_time.png)
+[View average active days by outcome](images/early_active_days_by_outcome.png) · [View VLE clicks over time](images/vle_clicks_over_time.png)
 
 ## Predictive Modelling
 
@@ -104,9 +104,9 @@ A Random Forest classifier was explored during withdrawal-model development; the
 
 ### Engagement groups and changing behaviour
 
-![Academic outcomes by engagement group](images/outcomes_by_engagement_group.svg)
+![Academic outcomes by engagement group](images/outcomes_by_engagement_group.png)
 
-![Engagement changes across selected outcome groups](images/engagement_behaviour_changes.svg)
+![Engagement changes across selected outcome groups](images/engagement_behaviour_changes.png)
 
 The latter groups are defined using eventual outcomes, so this is retrospective descriptive analysis rather than a prospective prediction feature.
 
@@ -127,9 +127,9 @@ The academic-failure model achieved a test recall of 0.83 at a 0.40 classificati
 
 The chart summarises two different test populations; it is not a head-to-head model benchmark. Low precision means many flagged students were false positives.
 
-[Withdrawal confusion matrix](images/withdrawal_confusion_matrix.svg) · [Academic failure confusion matrix](images/failure_confusion_matrix.svg)
+[Withdrawal confusion matrix](images/withdrawal_confusion_matrix.png) · [Academic failure confusion matrix](images/failure_confusion_matrix.png)
 
-Visualisations use saved notebook outputs; the models were not retrained to produce them.
+**Reproducibility:** Each selected figure is calculated from the notebook's analytical tables or final test predictions, exported to `images/`, and displayed inline from the same PNG file. The core engagement analysis and final test metrics were independently reproduced from the original OULAD dataset and matched the reported results. The complete original notebook was not rerun end-to-end in that verification.
 
 These results illustrate the potential of early engagement indicators for risk identification. However, the models are exploratory baselines and should not be treated as definitive predictors of individual student outcomes.
 
@@ -159,7 +159,7 @@ student-engagement-analytics-oulad/
 ├── student_engagement_analytics.ipynb
 │
 ├── images/
-│   └── Eight project visualisations (SVG and PNG)
+│   └── Eight PNG figures exported by the notebook
 │
 └── requirements.txt
 ```
@@ -167,10 +167,13 @@ student-engagement-analytics-oulad/
 ## How to Run the Project
 
 1. Obtain the OULAD dataset separately.
-2. Download or clone this repository.
-3. Open the notebook in Google Colab or Jupyter Notebook.
-4. Update the dataset folder path to match your environment.
-5. Run the notebook cells in order.
+2. Download or clone this repository and open it from the repository root.
+3. Install the dependencies (`pip install -r requirements.txt`) if using a local environment.
+4. Open `student_engagement_analytics.ipynb` in Google Colab or Jupyter Notebook.
+5. Configure `DATA_DIR` and `ZIP_PATH` in the first code cell. The notebook reuses existing extracted files or extracts the archive if necessary.
+6. Run the cells in order. The selected portfolio charts will be saved to `images/` and displayed from those files.
+
+The original integration processes over 10 million VLE rows and may require a high-memory runtime.
 
 ## Dataset Source
 
