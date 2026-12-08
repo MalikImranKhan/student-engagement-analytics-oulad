@@ -64,6 +64,12 @@ Key engagement measures include:
 
 The analysis explores how engagement patterns differ between students who pass, achieve distinction, fail, or withdraw.
 
+### Early engagement by academic outcome
+
+![Average early VLE clicks by outcome](images/early_clicks_by_outcome.svg)
+
+[View average active days by outcome](images/early_active_days_by_outcome.svg) · [View VLE clicks over time](images/vle_clicks_over_time.png)
+
 ## Predictive Modelling
 
 Two separate classification tasks were developed.
@@ -86,7 +92,7 @@ This task excludes students who withdrew and uses the same two early engagement 
 
 A class-weighted Logistic Regression model was developed as a baseline.
 
-Random Forest models were also explored.
+A Random Forest classifier was explored during withdrawal-model development; the final reported test results for both tasks are from class-weighted Logistic Regression.
 
 ## Key Findings
 
@@ -96,6 +102,14 @@ Random Forest models were also explored.
 - High early engagement did not guarantee academic success.
 - Early engagement indicators may provide useful signals for identifying students who could benefit from additional support.
 
+### Engagement groups and changing behaviour
+
+![Academic outcomes by engagement group](images/outcomes_by_engagement_group.svg)
+
+![Engagement changes across selected outcome groups](images/engagement_behaviour_changes.svg)
+
+The latter groups are defined using eventual outcomes, so this is retrospective descriptive analysis rather than a prospective prediction feature.
+
 ## Model Evaluation
 
 The models were evaluated using precision, recall, F1-score, accuracy, and confusion matrices.
@@ -103,6 +117,19 @@ The models were evaluated using precision, recall, F1-score, accuracy, and confu
 The withdrawal-risk model achieved a test recall of 0.68 at a 0.50 classification threshold.
 
 The academic-failure model achieved a test recall of 0.83 at a 0.40 classification threshold.
+
+| Final test task | Threshold | Precision | Recall | F1-score | Accuracy |
+|---|---:|---:|---:|---:|---:|
+| Withdrawal | 0.50 | 0.32 | 0.68 | 0.44 | 0.57 |
+| Academic failure | 0.40 | 0.39 | 0.83 | 0.53 | 0.54 |
+
+![Positive-class test metrics for the two distinct tasks](images/model_performance_comparison.png)
+
+The chart summarises two different test populations; it is not a head-to-head model benchmark. Low precision means many flagged students were false positives.
+
+[Withdrawal confusion matrix](images/withdrawal_confusion_matrix.svg) · [Academic failure confusion matrix](images/failure_confusion_matrix.svg)
+
+Visualisations use saved notebook outputs; the models were not retrained to produce them.
 
 These results illustrate the potential of early engagement indicators for risk identification. However, the models are exploratory baselines and should not be treated as definitive predictors of individual student outcomes.
 
@@ -129,10 +156,10 @@ These results illustrate the potential of early engagement indicators for risk i
 student-engagement-analytics-oulad/
 │
 ├── README.md
-├── student_engagement_analytics_github_ready.ipynb
+├── student_engagement_analytics.ipynb
 │
 ├── images/
-│   └── project_visualisations/
+│   └── Eight project visualisations (SVG and PNG)
 │
 └── requirements.txt
 ```
